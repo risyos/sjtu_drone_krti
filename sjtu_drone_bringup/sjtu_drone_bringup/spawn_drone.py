@@ -16,6 +16,7 @@
 # -*- coding: utf-8 -*-
 import sys
 import rclpy
+import math
 from gazebo_msgs.srv import SpawnEntity
 
 
@@ -32,6 +33,18 @@ def main(args=None):
     req.xml = content
     req.robot_namespace = namespace
     req.reference_frame = "world"
+    
+    # >>> Tambahan: set posisi awal drone <<<
+    req.initial_pose.position.x = 1.25
+    req.initial_pose.position.y = -49.4
+    req.initial_pose.position.z = 0.75
+    
+    yaw = math.pi / 2.0
+    req.initial_pose.orientation.x = 0.0
+    req.initial_pose.orientation.y = 0.0
+    req.initial_pose.orientation.z = math.sin(yaw / 2.0)
+    req.initial_pose.orientation.w = math.cos(yaw / 2.0)
+    # <<< Selesai tambahan >>>
 
     while not cli.wait_for_service(timeout_sec=1.0):
         node.get_logger().info('service not available, waiting again...')

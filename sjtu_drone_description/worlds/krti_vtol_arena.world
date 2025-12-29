@@ -1,0 +1,877 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <world name="krti_vtol_arena">
+
+    <!-- Lantai dasar -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Sumber cahaya -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    
+    <wind>
+      <linear_velocity>2.0 0.5 0.0</linear_velocity>
+    </wind>
+
+    <!-- Arena floor -->
+    <model name="arena_floor">
+      <static>true</static>
+      <link name="floor_link">
+        <visual name="floor_visual">
+          <geometry>
+            <box><size>100 100 0.01</size></box>
+          </geometry>
+          <material>
+            <ambient>0 0.6 0 1</ambient>
+            <diffuse>0 0.6 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <model name="corner_pad_FL">
+      <static>true</static>
+      <pose>-49 49 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="orange_pad">
+          <geometry>
+            <box><size>2 2 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>1 0.4 0 1</ambient>
+            <diffuse>1 0.4 0 1</diffuse>
+          </material>
+        </visual>
+        <!-- White circle in the middle -->
+        <visual name="white_circle">
+          <geometry>
+            <cylinder><radius>0.25</radius><length>0.03</length></cylinder>
+          </geometry>
+          <pose>0 0 0.02 0 0 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="corner_pad_FR">
+      <static>true</static>
+      <pose>49 49 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="orange_pad">
+          <geometry>
+            <box><size>2 2 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>1 0.4 0 1</ambient>
+            <diffuse>1 0.4 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="white_circle">
+          <geometry>
+            <cylinder><radius>0.25</radius><length>0.03</length></cylinder>
+          </geometry>
+          <pose>0 0 0.02 0 0 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="corner_pad_BL">
+      <static>true</static>
+      <pose>-49 -49 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="orange_pad">
+          <geometry>
+            <box><size>2 2 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>1 0.4 0 1</ambient>
+            <diffuse>1 0.4 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="white_circle">
+          <geometry>
+            <cylinder><radius>0.25</radius><length>0.03</length></cylinder>
+          </geometry>
+          <pose>0 0 0.02 0 0 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="corner_pad_BR">
+      <static>true</static>
+      <pose>49 -49 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="orange_pad">
+          <geometry>
+            <box><size>2 2 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>1 0.4 0 1</ambient>
+            <diffuse>1 0.4 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="white_circle">
+          <geometry>
+            <cylinder><radius>0.25</radius><length>0.03</length></cylinder>
+          </geometry>
+          <pose>0 0 0.02 0 0 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== DINDING INDOOR ==================== -->
+    
+    <!-- Dinding kiri -->
+    <model name="wall_left">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.05 4.9 1.5</size></box></geometry>
+          <pose>-2.525 -47.475 0.75 0 0 0</pose>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dinding kanan -->
+    <model name="wall_right">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.05 4.9 1.5</size></box></geometry>
+          <pose>2.525 -47.475 0.75 0 0 0</pose>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dinding tengah -->
+    <model name="wall_front">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.05 7.45 1.5</size></box></geometry>
+          <pose>0 -46.275 0.75 0 0 0</pose>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!-- Dinding keluar kiri -->
+    <model name="wall_left_exit">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>2.43 0.05 1.5</size></box></geometry>
+          <pose>-3.765 -45.1 0.75 0 0 0 </pose>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!-- Dinding keluar kanan -->
+    <model name="wall_right_exit">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>2.43 0.05 1.5</size></box></geometry>
+          <pose>3.695 -45.035 0.75 0 0 0</pose>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!-- Dinding depan -->
+    <model name="wall_front_exit">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>10 0.05 1.5</size></box></geometry>
+          <pose>0 -42.55 0.75 0 0 0</pose>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!--posisi Start Drone Kiri -->
+    <model name="corner_pad_SDL">
+      <static>true</static>
+      <pose>-1.25 -49.35 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="gray_pad">
+          <geometry>
+            <box><size>1.2 1.2 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!--posisi Start Drone Kanan -->
+    <model name="corner_pad_SDR">
+      <static>true</static>
+      <pose>1.25 -49.34 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="gray_pad">
+          <geometry>
+            <box><size>1.2 1.2 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!--posisi landing kiri -->
+    <model name="corner_pad_landingL">
+      <static>true</static>
+      <pose>-1.5 0 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="red_pad">
+          <geometry>
+            <box><size>3 3 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!--posisi landing kanan -->
+    <model name="corner_pad_landingR">
+      <static>true</static>
+      <pose>1.5 0 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="blue_pad">
+          <geometry>
+            <box><size>3 3 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>0 0 1 1</ambient>
+            <diffuse>0 0 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!--posisi stand human Kiri -->
+    <model name="corner_pad_SHL">
+      <static>true</static>
+      <pose>-4.4 -49.4 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="gray_pad">
+          <geometry>
+            <box><size>1.2 1.2 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!--posisi stand human kanan -->
+    <model name="corner_pad_SHR">
+      <static>true</static>
+      <pose>4.4 -49.4 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="gray_pad">
+          <geometry>
+            <box><size>1.2 1.2 0.02</size></box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <!-- ============== KUBUS KIRI ============== -->
+    <model name="cube_object_left">
+      <static>false</static>
+      <pose>-1.25 -43.8 0.1 0 0 0</pose>
+      
+      <link name="cube_link">
+        <!-- Berat & Inersia (massa) -->
+        <inertial>
+          <mass>0.05</mass> <!-- Massa 50g -->
+        <inertia>
+          <ixx>0.001</ixx>
+          <iyy>0.001</iyy>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+      
+        <collision name="collision">
+          <geometry>
+            <box><size>0.05 0.05 0.05</size></box>
+          </geometry>
+        </collision>
+        
+          <visual name="visual">
+          <geometry>
+            <box><size>0.05 0.05 0.05</size></box>
+          </geometry>
+          <material>
+           <ambient>1 0 0 1</ambient>
+           <diffuse>1 0 0 1</diffuse>
+          </material>
+          </visual>
+      </link>
+    </model>
+    
+    <!-- ============== KUBUS KANAN ============== -->
+    <model name="cube_object_right">
+      <static>false</static>
+      <pose>1.25 -43.8 0.1 0 0 0</pose>
+      
+      <link name="cube_link">
+        <!-- Berat & Inersia (massa) -->
+        <inertial>
+          <mass>0.05</mass> <!-- Massa 50g -->
+        <inertia>
+          <ixx>0.001</ixx>
+          <iyy>0.001</iyy>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+    
+        <collision name="collision">
+          <geometry>
+            <box><size>0.5 0.5 0.05</size></box>
+          </geometry>
+        </collision>
+        
+        <visual name="visual">
+          <geometry>
+            <box><size>0.05 0.05 0.05</size></box>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>   <!-- Warna biru -->
+            <diffuse>1 0 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    
+    <model name="arena_target_box_left">
+    <static>true</static>
+    <pose>-6.23 -43.8 0.01 0 0 0</pose> 
+
+    <link name="frame_link">
+
+      <!-- ====== BINGKAI PUTIH (2.5m x 2.5m, tebal 0.12m, tinggi 0.05m) ====== -->
+      <!-- Empat sisi persegi -->
+      <visual name="frame_front">
+        <geometry><box><size>2.5 0.12 0.05</size></box></geometry>
+        <pose>0 1.25 0.025 0 0 0</pose>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="frame_back">
+        <geometry><box><size>2.5 0.12 0.05</size></box></geometry>
+        <pose>0 -1.25 0.025 0 0 0</pose>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="frame_left">
+        <geometry><box><size>0.12 2.5 0.05</size></box></geometry>
+        <pose>-1.25 0 0.025 0 0 0</pose>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="frame_right">
+        <geometry><box><size>0.12 2.5 0.05</size></box></geometry>
+        <pose>1.25 0 0.025 0 0 0</pose>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <!-- ====== SILINDER MERAH DI TENGAH ====== -->
+      <visual name="center_cylinder">
+        <geometry>
+          <cylinder>
+            <radius>0.025</radius> <!-- diameter 0.05m -->
+            <length>0.12</length>
+          </cylinder>
+        </geometry>
+        <pose>0 0 0.06 0 0 0</pose>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- ====== Collision sederhana untuk interaksi fisik ====== -->
+      <collision name="collision">
+        <geometry><box><size>2.5 2.5 0.05</size></box></geometry>
+        <pose>0 0 0.025 0 0 0</pose>
+      </collision>
+
+    </link>
+  </model>
+  
+  <model name="arena_target_box_right">
+    <static>true</static>
+    <pose>6.23 -43.8 0.01 0 0 0</pose> 
+
+    <link name="frame_link">
+
+      <!-- ====== BINGKAI PUTIH (2.5m x 2.5m, tebal 0.12m, tinggi 0.05m) ====== -->
+      <!-- Empat sisi persegi -->
+      <visual name="frame_front">
+        <geometry><box><size>2.5 0.12 0.05</size></box></geometry>
+        <pose>0 1.25 0.025 0 0 0</pose>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="frame_back">
+        <geometry><box><size>2.5 0.12 0.05</size></box></geometry>
+        <pose>0 -1.25 0.025 0 0 0</pose>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="frame_left">
+        <geometry><box><size>0.12 2.5 0.05</size></box></geometry>
+        <pose>-1.25 0 0.025 0 0 0</pose>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <visual name="frame_right">
+        <geometry><box><size>0.12 2.5 0.05</size></box></geometry>
+        <pose>1.25 0 0.025 0 0 0</pose>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+
+      <!-- ====== SILINDER MERAH DI TENGAH ====== -->
+      <visual name="center_cylinder">
+        <geometry>
+          <cylinder>
+            <radius>0.025</radius> <!-- diameter 0.05m -->
+            <length>0.12</length>
+          </cylinder>
+        </geometry>
+        <pose>0 0 0.06 0 0 0</pose>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- ====== Collision sederhana untuk interaksi fisik ====== -->
+      <collision name="collision">
+        <geometry><box><size>2.5 2.5 0.05</size></box></geometry>
+        <pose>0 0 0.025 0 0 0</pose>
+      </collision>
+
+    </link>
+  </model>
+        
+        
+        
+        <!-- ========== OBJEK KERUCUT KRTI (PERBAIKAN FINAL BERSIH) ========== -->
+        <model name="cone_object_krti_left">
+  	  <static>false</static>
+  	  <pose>-1.25 -47.525 0.01 0 0 0</pose> <!-- posisi di arena -->
+  	  <link name="cone_link">
+
+    	    <!-- Berat dan inersia -->
+    	    <inertial>
+      	      <mass>0.03</mass> <!-- sekitar 30 gram -->
+      	      <inertia>
+        	<ixx>0.0005</ixx>
+        	<iyy>0.0005</iyy>
+        	<izz>0.0005</izz>
+      	      </inertia>
+    	    </inertial>
+    	    
+    	    <!-- ====== Tutup atas (pelat besi tipis) ====== -->
+    	    <visual name="top_plate">
+      	      <geometry>
+        	<cylinder>
+          	  <radius>0.04</radius> <!-- diameter atas 8 cm -->
+          	  <length>0.002</length> <!-- ketebalan 2 mm -->
+        	</cylinder>
+	      </geometry>
+	      <pose>0 0 0.101 0 0 0</pose>
+      	      <material>
+        	<ambient>1 0.5 0 1</ambient>
+        	<diffuse>1 0.5 0 1</diffuse>
+      	      </material>
+    	    </visual>
+    	    
+    	    <!-- ====== Badan Kerucut Bertingkat (0.07 m → 0.005 m) ====== -->
+    	    <!-- Tiap lapisan tebal 5mm, radius turun 0.004 m tiap lapisan -->
+    	    <!-- Tinggi total ~10 cm -->
+    	    
+    	    <visual name="layer_1"><geometry><cylinder><radius>0.07</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.0142857143 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_2"><geometry><cylinder><radius>0.065</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.028571429 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_3"><geometry><cylinder><radius>0.06</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.042857143 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_4"><geometry><cylinder><radius>0.055</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.057142857 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_5"><geometry><cylinder><radius>0.05</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.071428572 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_6"><geometry><cylinder><radius>0.045</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.085714286 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_7"><geometry><cylinder><radius>0.04</radius><length>0.007142857</length></cylinder></geometry><pose>0 0 0.092857143 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_8"><geometry><cylinder><radius>0.07</radius><length>0.007142857</length></cylinder></geometry><pose>0 0 0.1 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            
+            <!-- ====== Collision untuk interaksi fisik ====== -->
+            <collision name="collision">
+      	      <pose>0 0 0.05 0 0 0</pose>
+      		<geometry>
+        	  <cylinder>
+          	    <radius>0.07</radius>
+          	    <length>0.10</length>
+        	  </cylinder>
+      		</geometry>
+      		<surface>
+        	  <friction>
+          	    <ode>
+            	      <mu>0.6</mu>
+            	      <mu2>0.6</mu2>
+          	    </ode>
+        	  </friction>
+        	  <bounce>
+          	    <restitution_coefficient>0.1</restitution_coefficient>
+        	  </bounce>
+      		</surface>
+    	      </collision>
+    	    </link>
+    	  </model>
+    	  
+    	          <!-- ========== OBJEK KERUCUT KRTI (PERBAIKAN FINAL BERSIH) ========== -->
+        <model name="cone_object_krti_right">
+  	  <static>false</static>
+  	  <pose>1.25 -47.525 0.01 0 0 0</pose> <!-- posisi di arena -->
+  	  <link name="cone_link">
+
+    	    <!-- Berat dan inersia -->
+    	    <inertial>
+      	      <mass>0.03</mass> <!-- sekitar 30 gram -->
+      	      <inertia>
+        	<ixx>0.0005</ixx>
+        	<iyy>0.0005</iyy>
+        	<izz>0.0005</izz>
+      	      </inertia>
+    	    </inertial>
+    	    
+    	    <!-- ====== Tutup atas (pelat besi tipis) ====== -->
+    	    <visual name="top_plate">
+      	      <geometry>
+        	<cylinder>
+          	  <radius>0.04</radius> <!-- diameter atas 8 cm -->
+          	  <length>0.002</length> <!-- ketebalan 2 mm -->
+        	</cylinder>
+	      </geometry>
+	      <pose>0 0 0.101 0 0 0</pose>
+      	      <material>
+        	<ambient>1 0.5 0 1</ambient>
+        	<diffuse>1 0.5 0 1</diffuse>
+      	      </material>
+    	    </visual>
+    	    
+    	    <!-- ====== Badan Kerucut Bertingkat (0.07 m → 0.005 m) ====== -->
+    	    <!-- Tiap lapisan tebal 5mm, radius turun 0.004 m tiap lapisan -->
+    	    <!-- Tinggi total ~10 cm -->
+    	    
+    	    <visual name="layer_1"><geometry><cylinder><radius>0.07</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.0142857143 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_2"><geometry><cylinder><radius>0.065</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.028571429 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_3"><geometry><cylinder><radius>0.06</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.042857143 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_4"><geometry><cylinder><radius>0.055</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.057142857 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_5"><geometry><cylinder><radius>0.05</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.071428572 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_6"><geometry><cylinder><radius>0.045</radius><length>0.0142857143</length></cylinder></geometry><pose>0 0 0.085714286 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_7"><geometry><cylinder><radius>0.04</radius><length>0.007142857</length></cylinder></geometry><pose>0 0 0.092857143 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            <visual name="layer_8"><geometry><cylinder><radius>0.07</radius><length>0.007142857</length></cylinder></geometry><pose>0 0 0.1 0 0 0</pose><material><ambient>1 0.6 0 1</ambient><diffuse>1 0.6 0 1</diffuse></material></visual>
+            
+            
+            <!-- ====== Collision untuk interaksi fisik ====== -->
+            <collision name="collision">
+      	      <pose>0 0 0.05 0 0 0</pose>
+      		<geometry>
+        	  <cylinder>
+          	    <radius>0.07</radius>
+          	    <length>0.10</length>
+        	  </cylinder>
+      		</geometry>
+      		<surface>
+        	  <friction>
+          	    <ode>
+            	      <mu>0.6</mu>
+            	      <mu2>0.6</mu2>
+          	    </ode>
+        	  </friction>
+        	  <bounce>
+          	    <restitution_coefficient>0.1</restitution_coefficient>
+        	  </bounce>
+      		</surface>
+    	      </collision>
+    	    </link>
+    	  </model>
+    	  
+    	  
+    	  <!-- ====== MODEL EXIT GATE (FINAL REVISED) ====== -->
+    <model name="obstacle_ramp_gate_left">
+      <static>true</static>
+      <pose>-11.25 -43.85 0.01 0 0 0</pose>
+
+      <link name="main_body">
+        
+        <!-- ====== DINDING MIRING ====== -->
+        <visual name="ramp_Right">
+          <geometry>
+            <box><size>0.1 1.5 0.54</size></box>
+          </geometry>
+          <pose>-0.6 0 0.01 0 -0.9 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+        
+        <!-- ====== DINDING MIRING ====== -->
+        <visual name="ramp_left">
+          <geometry>
+            <box><size>0.1 1.5 0.54</size></box>
+          </geometry>
+          <pose>-0.8 0 0.01 0 0.9 0</pose>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+
+
+        <!-- ====== DINDING BELAKANG ====== -->
+        <visual name="back_wall">
+	  <geometry>
+	    <box><size>0.54 1.5 1.1</size></box>
+	  </geometry>
+	  <pose>-0.7 0 0.35 0 0 0</pose>
+	  <material>
+	    <ambient>1 1 1 1</ambient>
+	    <diffuse>1 1 1 1</diffuse>
+	  </material>
+	</visual>
+
+        <!-- ====== FRAME ATAS MERAH ====== -->
+        <visual name="top_frame">
+          <geometry>
+            <box><size>0.54 1.5 0.1</size></box>
+          </geometry>
+          <pose>-0.7 0 2.15 0 0 0</pose>
+          <material>
+            <ambient>1 0.3 0 1</ambient>
+            <diffuse>1 0.3 0 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- ====== FRAME KIRI ====== -->
+        <visual name="frame_left">
+          <geometry>
+            <box><size>0.54 0.1 1.1</size></box>
+          </geometry>
+          <pose>-0.7 0.7 1.55 0 0 0</pose>
+          <material>
+            <ambient>1 0.3 0 1</ambient>
+            <diffuse>1 0.3 0 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- ====== FRAME KANAN ====== -->
+        <visual name="frame_right">
+          <geometry>
+            <box><size>0.54 0.1 1.1</size></box>
+          </geometry>
+          <pose>-0.7 -0.7 1.55 0 0 0</pose>
+          <material>
+            <ambient>1 0.3 0 1</ambient>
+            <diffuse>1 0.3 0 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- ====== FRAME BAWAH (MERAH) ====== -->
+        <visual name="bottom_frame">
+          <geometry>
+            <box><size>0.54 1.5 0.1</size></box>
+          </geometry>
+          <pose>-0.7 0 0.95 0 0 0</pose>
+          <material>
+            <ambient>1 0.3 0 1</ambient>
+            <diffuse>1 0.3 0 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- ====== COLLISION BOX ====== -->
+        <collision name="collision_box">
+          <geometry>
+            <box><size>1.4 1.5 1.4</size></box>
+          </geometry>
+          <pose>0 0 0.7 0 0 0</pose>
+        </collision>
+
+      </link>
+    </model>
+    
+    <!-- ====== MODEL EXIT GATE (FINAL REVISED) ====== -->
+    <model name="obstacle_ramp_gate_ right">
+      <static>true</static>
+      <pose>11.25 -43.85 0.01 0 0 0</pose>
+
+      <link name="main_body">
+        
+        <!-- ====== DINDING MIRING ====== -->
+        <visual name="ramp_Right">
+          <geometry>
+            <box><size>0.1 1.5 0.54</size></box>
+          </geometry>
+          <pose>-0.6 0 0.01 0 -0.9 0</pose>
+          <material>
+            <ambient>0.7 0.7 0.7 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+        
+        <!-- ====== DINDING MIRING ====== -->
+        <visual name="ramp_left">
+          <geometry>
+            <box><size>0.1 1.5 0.54</size></box>
+          </geometry>
+          <pose>-0.8 0 0.01 0 0.9 0</pose>
+          <material>
+            <ambient>0.7 0.7 0.7 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+
+
+        <!-- ====== DINDING BELAKANG ====== -->
+        <visual name="back_wall">
+          <geometry>
+            <box><size>0.54 1.5 1.1</size></box>
+          </geometry>
+          <pose>-0.7 0 0.35 0 0 0</pose>
+          <material>
+            <ambient>0.7 0.7 0.7 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- ====== FRAME ATAS MERAH ====== -->
+        <visual name="top_frame">
+          <geometry>
+            <box><size>0.54 1.5 0.1</size></box>
+          </geometry>
+          <pose>-0.7 0 2.15 0 0 0</pose>
+          <material>
+            <ambient>1 0.3 0 1</ambient>
+            <diffuse>1 0.3 0 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- ====== FRAME KIRI ====== -->
+        <visual name="frame_left">
+          <geometry>
+            <box><size>0.54 0.1 1.1</size></box>
+          </geometry>
+          <pose>-0.7 0.7 1.55 0 0 0</pose>
+          <material>
+            <ambient>1 0.3 0 1</ambient>
+            <diffuse>1 0.3 0 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- ====== FRAME KANAN ====== -->
+        <visual name="frame_right">
+          <geometry>
+            <box><size>0.54 0.1 1.1</size></box>
+          </geometry>
+          <pose>-0.7 -0.7 1.55 0 0 0</pose>
+          <material>
+            <ambient>1 0.3 0 1</ambient>
+            <diffuse>1 0.3 0 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- ====== FRAME BAWAH (MERAH) ====== -->
+        <visual name="bottom_frame">
+          <geometry>
+            <box><size>0.54 1.5 0.1</size></box>
+          </geometry>
+          <pose>-0.7 0 0.95 0 0 0</pose>
+          <material>
+            <ambient>1 0.3 0 1</ambient>
+            <diffuse>1 0.3 0 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- ====== COLLISION BOX ====== -->
+        <collision name="collision_box">
+          <geometry>
+            <box><size>1.4 1.5 1.4</size></box>
+          </geometry>
+          <pose>0 0 0.7 0 0 0</pose>
+        </collision>
+
+      </link>
+    </model>
+    
+
+  </world>
+</sdf>
