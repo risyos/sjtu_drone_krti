@@ -63,6 +63,58 @@
     <child link="bottom_cam_link" />
   </joint>
   <link name="bottom_cam_link"/>
+  
+    <!-- Link untuk ultrasonik kanan -->
+  <link name="ultrasonic_right_link"/>
+  <joint name="ultrasonic_right_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <!-- offset dari pusat drone: x=0.2 m, y=-0.3 m, yaw 90deg -->
+    <origin xyz="0.2 -0.3 0.0" rpy="0 0 ${M_PI/2}"/>
+    <child link="ultrasonic_right_link"/>
+  </joint>
+
+  <!-- Link untuk ultrasonik kiri -->
+  <link name="ultrasonic_left_link"/>
+  <joint name="ultrasonic_left_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <!-- offset dari pusat drone: x=-0.2 m, y=0.3 m, yaw -90deg -->
+    <origin xyz="-0.2 0.3 0.0" rpy="0 0 ${-M_PI/2}"/>
+    <child link="ultrasonic_left_link"/>
+  </joint>
+  
+          <!-- Link gripper di bawah drone -->
+  <link name="gripper_link">
+    <inertial>
+      <mass value="0.01"/>
+      <origin xyz="0 0 -0.1" rpy="0 0 0"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+    <collision name="gripper_collision">
+      <origin xyz="0 0 -0.1" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.02"/>
+      </geometry>
+    </collision>
+    <visual name="gripper_visual">
+      <origin xyz="0 0 -0.1" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.02"/>
+      </geometry>
+      <material>
+        <ambient>0.8 0.8 0 1</ambient>
+        <diffuse>0.8 0.8 0 1</diffuse>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="gripper_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="gripper_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+
+
 
 
   <gazebo>
@@ -76,7 +128,9 @@
         <remapping>camera_bottom:=camera_bottom</remapping>
         <remapping>camera_front_info:=camera_front_info</remapping>
         <remapping>camera_bottom_info:=camera_bottom_info</remapping>
-        <remapping>gps:=gps</remapping>
+        <remapping>ultrasonic_right:=ultrasonic/right</remapping>
+	<remapping>ultrasonic_left:=ultrasonic/left</remapping>
+
       </ros>
 
       <bodyName>base_link</bodyName>
@@ -257,37 +311,87 @@
       </plugin>
     </sensor>
   </gazebo>
+  
+  
+  <!-- Ultrasonik kanan -->
+<gazebo reference="ultrasonic_right_link">
+  <sensor name="ultrasonic_right_sensor" type="ray">
+    <always_on>1</always_on>
+    <visualize>1</visualize>
+    <update_rate>20</update_rate>
+    <ray>
+      <scan>
+        <horizontal>
+          <samples>5</samples>
+          <resolution>1.0</resolution>
+          <min_angle>-0.12</min_angle>
+          <max_angle>0.12</max_angle>
+        </horizontal>
+      </scan>
+      <range>
+        <min>0.05</min>
+        <max>5.0</max>
+        <resolution>0.01</resolution>
+      </range>
+      <noise>
+        <type>gaussian</type>
+        <mean>0.0</mean>
+        <stddev>0.01</stddev>
+      </noise>
+    </ray>
+    <plugin name="ultrasonic_right_controller" filename="libgazebo_ros_ray_sensor.so">
+      <ros>
+        <namespace>${mp['namespace']}</namespace>
+        <remapping>~/out:=ultrasonic/right</remapping>
+      </ros>
+      <output_type>sensor_msgs/Range</output_type>
+      <radiation_type>ultrasound</radiation_type>
+      <frame_name>/simple_drone/ultrasonic_right_link</frame_name>
+
+    </plugin>
+  </sensor>
+</gazebo>
+
+<!-- Ultrasonik kiri -->
+<gazebo reference="ultrasonic_left_link">
+  <sensor name="ultrasonic_left_sensor" type="ray">
+    <always_on>1</always_on>
+    <visualize>1</visualize>
+    <update_rate>20</update_rate>
+    <ray>
+      <scan>
+        <horizontal>
+          <samples>5</samples>
+          <resolution>1.0</resolution>
+          <min_angle>-0.12</min_angle>
+          <max_angle>0.12</max_angle>
+        </horizontal>
+      </scan>
+      <range>
+        <min>0.05</min>
+        <max>5.0</max>
+        <resolution>0.01</resolution>
+      </range>
+      <noise>
+        <type>gaussian</type>
+        <mean>0.0</mean>
+        <stddev>0.01</stddev>
+      </noise>
+    </ray>
+    <plugin name="ultrasonic_left_controller" filename="libgazebo_ros_ray_sensor.so">
+      <ros>
+        <namespace>${mp['namespace']}</namespace>
+        <remapping>~/out:=ultrasonic/left</remapping>
+      </ros>
+      <output_type>sensor_msgs/Range</output_type>
+      <radiation_type>ultrasound</radiation_type>
+      <frame_name>/simple_drone/ultrasonic_left_link</frame_name>
+
+    </plugin>
+  </sensor>
+</gazebo>
 
 
-  <gazebo reference="base_link">
-    <sensor name="gps" type="gps">
-      <always_on>1</always_on>
-      <update_rate>30</update_rate>
-      <gps>
-        <position_sensing>
-          <horizontal>
-            <noise type="gaussian">
-              <mean>0.0</mean>
-              <stddev>2e-4</stddev>
-            </noise>
-          </horizontal>
-          <vertical>
-            <noise type="gaussian">
-              <mean>0.0</mean>
-              <stddev>2e-4</stddev>
-            </noise>
-          </vertical>
-        </position_sensing>
-      </gps>
-      <plugin name="gps" filename="libgazebo_ros_gps_sensor.so">
-        <ros>
-          <namespace>${mp['namespace']}</namespace>
-          <remapping>~/out:=~/nav</remapping>
-        </ros>
-        <frame_name>${mp['namespace']}/base_link</frame_name>
-      </plugin>
-    </sensor>
-  </gazebo>
 
 
   <gazebo reference="base_link">
