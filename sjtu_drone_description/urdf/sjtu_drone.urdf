@@ -107,6 +107,10 @@
         <remapping>camera_bottom_info:=camera_bottom_info</remapping>
         <remapping>ultrasonic_right:=ultrasonic/right</remapping>
         <remapping>ultrasonic_left:=ultrasonic/left</remapping>
+HEAD
+=======
+
+        > 7f944bf (Update drone URDF and xacro mod
       </ros>
       <bodyName>base_link</bodyName>
       <pub_odom>true</pub_odom>
@@ -280,6 +284,7 @@
       </plugin>
     </sensor>
   </gazebo>
+HEAD
   <!-- Ultrasonik kanan -->
   <gazebo reference="ultrasonic_right_link">
     <sensor name="ultrasonic_right_sensor" type="ray">
@@ -370,4 +375,7 @@
       </plugin>
     </sensor>
   </gazebo>
-</robot>
+=======
+  
+>>>>>>> 7f944bf (Update drone URDF and xacro model)
+</robot>el)
