@@ -28,7 +28,7 @@ jobs:
 
       - name: Build
         id: build_step
-        uses: ros-tooling/action-ros-ci@v0.3
+        uses: ros-tooling/action-ros-ci@v0.4
         with:
           target-ros2-distro: ${{ matrix.ros_distribution }}
           skip-tests: true
@@ -54,7 +54,7 @@ jobs:
 
       - name: Test
         continue-on-error: true
-        uses: ros-tooling/action-ros-ci@v0.3
+        uses: ros-tooling/action-ros-ci@v0.4
         with:
           target-ros2-distro: ${{ matrix.ros_distribution }}
           skip-tests: false
